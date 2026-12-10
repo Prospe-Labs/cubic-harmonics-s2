@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hc}{\mathcal{H}_3}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{Three sharp inequalities for cubic spherical harmonics on $S^2$\\[2pt]
+\large sup norm, density at zero, and a nodal flux ratio}
+\author{Prospe Labs\\[2pt]\small\texttt{prospedesk@gmail.com}}
+\date{Version 1 --- 10 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Hc$ be the seven-dimensional space of real cubic harmonic polynomials on $\R^3$, restricted to the unit sphere $S^2$
+with normalized surface measure $\sigma$. For $Y\in\Hc\setminus\{0\}$ we prove:
+(A) $\|Y\|_\infty^2\ge \tfrac{35}{9}\|Y\|_2^2$, with equality exactly on the orbit of $x_1x_2x_3$;
+(B) the density of the law of $Y$ at $0$ satisfies $p_Y(0)\,\|Y\|_2\ge \tfrac{2}{3\sqrt7}$, with equality exactly on the zonal orbit;
+(C) $\E|Y|\le \tfrac{273}{80}\,p_Y(0)\,\E[Y^2]$, with equality exactly on the zonal orbit.
+By the Sogge--Zelditch identity, (C) says that on the nodal curve $Z$ the $ds/|\nabla Y|$-average of $|\nabla Y|^2$ is at most
+$\tfrac{273}{160}$ times the global average of $|\nabla Y|^2$. Statement (A) proves the case $n=3$ of a conjecture of Tkachev.
+The proofs use one polar chart, one meridian lemma, and a projective normal form.
+\end{abstract}
+
+\section{Statements}
+
+Throughout, $\sigma$ is the normalized measure on $S^2$, $\E f=\int f\,d\sigma$, $\|Y\|_2^2=\E Y^2$, and $\Hc$ is the space of
+real cubic polynomials $Y$ on $\R^3$ with $\Delta Y=0$, viewed as functions on $S^2$ ($\dim\Hc=7$). Write $Z=\{Y=0\}\cap S^2$.
+If $Z$ is a smooth curve, the law of $Y$ under $\sigma$ has a continuous density near $0$, and by the coarea formula
+\[
+ p_Y(0)=\frac{1}{4\pi}\int_Z\frac{ds}{|\nabla_{S^2}Y|}.
+\]
+If $Z$ has a singular point we set $p_Y(0)=+\infty$ (this is the limit of $\sigma(|Y|\le z)/2z$ as $z\to0$; see Remark~\ref{rem:sing}).
+$P_3(t)=\tfrac12(5t^3-3t)$ is the Legendre polynomial; the \emph{zonal} harmonics are $c\,P_3(\langle x,e\rangle)$, $|e|=1$.
+
+\begin{theorem}[sup norm]\label{thm:A}
+For every $Y\in\Hc\setminus\{0\}$, $\ \|Y\|_\infty^2\ge \frac{35}{9}\,\|Y\|_2^2$. Equality holds if and only if
+$Y=c\,(x_1x_2x_3)\circ R$ for some $c\ne0$ and $R\in O(3)$.
+\end{theorem}
+
+\begin{theorem}[density at zero]\label{thm:B}
+For every $Y\in\Hc\setminus\{0\}$, $\ p_Y(0)\,\|Y\|_2\ge \frac{2}{3\sqrt7}$. Equality holds if and only if $Y$ is zonal.
+\end{theorem}
+
+\begin{theorem}[nodal ratio]\label{thm:C}
+For every $Y\in\Hc\setminus\{0\}$,
+\[
+ \E|Y|\;\le\;\frac{273}{80}\;p_Y(0)\;\E[Y^2].
+\]
+Equality holds if and only if $Y$ is zonal.
+\end{theorem}
+
+\paragraph{Reformulation of Theorem~\ref{thm:C}.}
+For a Laplace eigenfunction, Green's formula on the nodal domains gives $\int_Z|\nabla Y|\,ds=\tfrac{\lambda}{2}\int_{S^2}|Y|\,dA$
+(this is the case $f\equiv1$ of [SZ, Proposition~1]); here $\lambda=12$. Hence, if $Z$ is smooth,
+\[
+ \frac{\int_Z|\nabla Y|\,ds}{\int_Z|\nabla Y|^{-1}\,ds}\;=\;\frac{6\,\E|Y|}{p_Y(0)}\;\le\;\frac{819}{40}\,\E[Y^2]\;=\;\frac{273}{160}\,\E|\nabla Y|^2 ,
+\]
+i.e.\ the mean of $|\nabla Y|^2$ on $Z$ with respect to the natural measure $ds/|\nabla Y|$ (the disintegration of $\sigma$ along
+the level set) never exceeds $\frac{273}{160}$ times its mean over the sphere, with equality only for the zonal harmonic.
+
+\paragraph{Context.}
+Tkachev [T, Conjecture~6.8] conjectured that $\kappa_3=\min\|p\|_\infty^2/\|p\|_2^2$, the minimum over nonzero harmonic cubics
+on $\R^3$ with $\|\cdot\|_2$ normalized as here, equals $35/9$ and is attained exactly on the orbit of $x_1x_2x_3$ (up to scale),
+and that the corresponding constant on $\R^4$ equals $32/9$, attained exactly by the Lawson cubic. He proved that $x_1x_2x_3$ is a
+strict local minimizer and, from a bound of Agrachev, Kozhasov and Uschmajew [AKU], that $\kappa_3\ge\tfrac52$.
+Theorem~\ref{thm:A} proves the case $n=3$ of the conjecture, including the description of the equality case; the case $n=4$ is
+not treated here. We are not aware of earlier results of the type of Theorems~\ref{thm:B} and~\ref{thm:C}.
+
+\section{A polar chart and a meridian lemma}
+
+Use coordinates $x=(s\cos\phi,\,s\sin\phi,\,t)$ on $S^2$, $t\in[-1,1]$, $s=\sqrt{1-t^2}$; under $\sigma$, $t$ is uniform on
+$[-1,1]$ and $\phi$ uniform on $[0,2\pi)$, independent.
+
+\begin{lemma}[polar chart]\label{lem:chart}
+Let $Y\in\Hc$ with $Y(e_3)=1$ and $\nabla_{S^2}Y(e_3)=0$. After a rotation about the $e_3$ axis there are $B,H\ge0$ and $\psi$ with
+\[
+ Y=t^3-b(\phi)\,t\,s^2+h(\phi)\,s^3,\qquad b(\phi)=\tfrac32+B\cos2\phi,\qquad h(\phi)=H\cos(3\phi-\psi).
+\]
+\end{lemma}
+\begin{proof}
+Group the monomials of $Y$ by their degree $k$ in $(x_1,x_2)$. The $k=0$ part is $x_3^3$ (since $Y(e_3)=1$). The $k=1$ part
+$x_3^2\ell(x_1,x_2)$ vanishes, because $\ell$ is the tangential gradient at $e_3$. The $k=2$ part is $x_3 Q(x_1,x_2)$ and the $k=3$
+part is a binary cubic $C$. Then $\Delta Y=6x_3+x_3\,\Delta Q+\Delta C$; the first two terms are multiples of $x_3$ and the last is
+linear in $(x_1,x_2)$, so $\Delta Q=-6$ (i.e.\ $Q=-\tfrac32(x_1^2+x_2^2)+$ a harmonic quadratic) and $\Delta C=0$. A harmonic
+binary quadratic is $-B\,\Re(e^{-2i\phi_0}(x_1+ix_2)^2)$ and a harmonic binary cubic is $H\,\Re(e^{-i\psi}(x_1+ix_2)^3)$;
+rotate so that $\phi_0=0$.
+\end{proof}
+
+With $v=t/s$ one has $Y=s^3L_\phi(v)$ with $L_\phi(v)=v^3-b(\phi)v+h(\phi)$, and $dt=(1+v^2)^{-3/2}dv$.
+
+\begin{lemma}[moments]\label{lem:mom}
+In the chart of Lemma~\ref{lem:chart},
+\begin{align*}
+ \E Y^2&=\tfrac17+\tfrac{4}{105}B^2+\tfrac{8}{35}H^2,\\
+ \E|Y|&=\tfrac12\,\E_\phi\, I(b,h),\qquad I(b,h)=\int_\R|v^3-bv+h|\,(1+v^2)^{-3}\,dv,\\
+ p_Y(0)&=\tfrac12\,\E_\phi\, D(b,h),\qquad D(b,h)=\sum_{v:\;v^3-bv+h=0}\frac{1}{|3v^2-b|},
+\end{align*}
+where $\E_\phi$ is the average over $\phi$ and $(b,h)=(b(\phi),h(\phi))$.
+\end{lemma}
+\begin{proof}
+For $\E Y^2$ expand the square and average in $\phi$: $\E_\phi b=\tfrac32$, $\E_\phi b^2=\tfrac94+\tfrac{B^2}2$, $\E_\phi h^2=\tfrac{H^2}2$,
+and $\E_\phi h=\E_\phi bh=0$ by frequencies; then use $\E t^6=\tfrac17$, $\E t^4s^2=\tfrac2{35}$, $\E t^2s^4=\tfrac8{105}$,
+$\E s^6=\tfrac{16}{35}$. For the other two, substitute $t=v/\sqrt{1+v^2}$: $|Y|\,dt=(1+v^2)^{-3}|L_\phi(v)|\,dv$, and
+$\{|Y|<\varepsilon\}$ has $t$-length $\sum_i 2\varepsilon/|L_\phi'(v_i)|+o(\varepsilon)$ on each meridian, because the factor
+$s^3=(1+v^2)^{-3/2}$ of $Y$ cancels the Jacobian $dt/dv$ exactly (degree $=$ dimension).
+\end{proof}
+
+\begin{lemma}[meridian lemma]\label{lem:K}
+In the chart of Lemma~\ref{lem:chart}, $|Y|\le1$ on the great circle through $e_3$ in direction $\phi$ if and only if
+\[
+ -\tfrac32\le b\le 3\qquad\text{and}\qquad 27\,h^2\le(3-b)^2(2b+3),\qquad (b,h)=(b(\phi),h(\phi)).
+\]
+\end{lemma}
+\begin{proof}
+On that circle $Y=g(t)=(1+b)t^3-bt+h(1-t^2)^{3/2}$ for $t\in[-1,1]$, and the opposite half-circle is the same with $h\to-h$.
+One checks $1-g(t)=(1-t)\big[(1+b)(t^2+t)+1\big]-h(1-t)^{3/2}(1+t)^{3/2}$, so $g\le1$ on $[-1,1]$ iff
+$h\le\Phi_b(t):=\frac{(1+b)(t^2+t)+1}{(1-t)^{1/2}(1+t)^{3/2}}$ for all $t\in(-1,1)$. The logarithmic derivative of $\Phi_b$ vanishes
+only at $t_*=-b/(b+3)$, which lies in $(-1,1]$ iff $b\ge-\tfrac32$, and $\Phi_b(t_*)=\frac{(3-b)\sqrt{2b+3}}{3\sqrt3}$. The case
+$g\ge-1$ is the same with $h\to-h$, so $|g|\le1$ on the circle iff $|h|\le\Phi_b$ on $(-1,1)$.
+
+It remains to locate $\inf\Phi_b$. The numerator $N(t)=(1+b)(t^2+t)+1$ has $N(-1)=1$, $N(1)=2b+3$ and $N(-\tfrac12)=\tfrac{3-b}4$.
+If $b>3$, then $\Phi_b(-\tfrac12)<0$; if $b<-\tfrac32$, then $\Phi_b(t)\to-\infty$ as $t\to1$. In both cases no $h$ satisfies
+$|h|\le\Phi_b$, so $|Y|\le1$ fails on the circle, as claimed. If $-\tfrac32<b<3$, then $N>0$ on $[-1,1]$ (for $b\ge-1$ use
+$t^2+t\ge-\tfrac14$, for $b<-1$ use $t^2+t\le2$), so $\Phi_b>0$ and $\Phi_b\to+\infty$ at both ends of $(-1,1)$. Its logarithmic
+derivative is $\frac{N'}{N}-\frac{1-2t}{1-t^2}$, and $N'(t)(1-t^2)-N(t)(1-2t)=(3+b)t+b$; so $t_*$ is the only critical point and
+$\inf\Phi_b=\Phi_b(t_*)$. Finally, for $b=3$ (resp.\ $b=-\tfrac32$) one has $N\ge0$ on $[-1,1]$ and $\inf\Phi_b=0$, attained at
+$t=-\tfrac12$ (resp.\ approached as $t\to1$); the condition is then $h=0$, which is again $27h^2\le(3-b)^2(2b+3)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}
+
+$Y$ is odd, so $\max Y=\max|Y|$. Rotate a global maximum to $e_3$ and scale so that $Y(e_3)=\|Y\|_\infty=1$. It is a critical
+point, so Lemma~\ref{lem:chart} applies, and Lemma~\ref{lem:K} holds for every $\phi$. By Lemma~\ref{lem:mom},
+\[
+ \frac{\|Y\|_\infty^2}{\|Y\|_2^2}=\frac{1}{\E Y^2}=\frac{7}{1+\frac4{15}B^2+\frac85H^2},
+ \qquad\text{so Theorem~\ref{thm:A}}\iff \frac{B^2}{3}+2H^2\le1 .
+\]
+At $\phi=0$, Lemma~\ref{lem:K} gives $b=\tfrac32+B\le3$, so $B\le\tfrac32$. Put $f(w)=(3-b)^2(2b+3)$ with $b=\tfrac32+w$, i.e.\
+$f(w)=\tfrac{27}{2}-\tfrac{27}{2}w+2w^3$; $f$ is strictly decreasing on $[0,\tfrac32]$, since $f'(w)=6(w^2-\tfrac94)$.
+
+\emph{Case $0\le B\le\tfrac43$.} At the three angles $\phi_k=(\psi+k\pi)/3$ we have $h(\phi_k)^2=H^2$, and the doubles $2\phi_k$ are
+spaced by $2\pi/3$, so $\cos2\phi_k\ge\tfrac12$ for some $k$. Lemma~\ref{lem:K} at $\phi_k$ and monotonicity of $f$ give
+$27H^2\le f(B/2)$, hence
+\[
+ \frac{B^2}{3}+2H^2-1\;\le\;\frac{B^2}{3}-\frac B2+\frac{B^3}{54}\;=\;\frac{B}{54}\,(B^2+18B-27)\;\le0 ,
+\]
+because $B^2+18B-27\le\tfrac{16}9+24-27=-\tfrac{11}9$ on $[0,\tfrac43]$. Equality forces $B=0$ and $27H^2=f(0)$, i.e.\ $H^2=\tfrac12$.
+
+\emph{Case $\tfrac43\le B\le\tfrac32$.} At $\phi=\pm\tfrac\pi{12}$ we have $\cos2\phi=\tfrac{\sqrt3}2$, and
+$\cos^2(\tfrac\pi4-\psi)+\cos^2(\tfrac\pi4+\psi)=1$ for every $\psi$. Adding Lemma~\ref{lem:K} at these two angles gives
+$27H^2\le2f(B\sqrt3/2)$. Since $\tfrac98<\tfrac2{\sqrt3}\le B\tfrac{\sqrt3}2\le\tfrac{3\sqrt3}4<\tfrac32$ and $f$ is decreasing,
+$27H^2\le2f(\tfrac98)=\tfrac{297}{128}$, so $H^2\le\tfrac{11}{128}$ and $\frac{B^2}3+2H^2\le\tfrac34+\tfrac{11}{64}=\tfrac{59}{64}<1$.
+
+\emph{The equality case.} $B=0$, $H^2=\tfrac12$ gives $Y=t^3-\tfrac32ts^2+\tfrac1{\sqrt2}s^3\cos(3\phi-\psi)$. In the frame
+$e_1'=(1,-1,0)/\sqrt2$, $e_2'=(1,1,-2)/\sqrt6$, $e_3'=(1,1,1)/\sqrt3$ one checks
+$3\sqrt3\,x_1x_2x_3=t^3-\tfrac32ts^2+\tfrac1{\sqrt2}s^3\sin3\phi$, which is the case $\psi=\tfrac\pi2$; other $\psi$ differ by a
+rotation about $e_3'$. Conversely $x_1x_2x_3$ attains $\|\cdot\|_\infty^2/\|\cdot\|_2^2=\frac{1/27}{1/105}=\frac{35}9$. \qed
+
+\section{Proof of Theorem~\ref{thm:B}}
+
+\begin{lemma}[projective covariance]\label{lem:proj}
+Let $F$ be a real cubic form on $\R^3$ with smooth real zero set on $S^2$, and $A\in GL_3(\R)$. Then $p_{F\circ A}(0)=p_F(0)/|\det A|$.
+\end{lemma}
+\begin{proof}
+The map $\theta\mapsto\eta=A\theta/|A\theta|$ of $S^2$ has Jacobian $|\det A|/|A\theta|^3$, and $F(A\theta)=|A\theta|^3F(\eta)$, so
+$\delta(F(A\theta))=|A\theta|^{-3}\delta(F(\eta))$. The two powers of $|A\theta|$ cancel (degree $=$ dimension $=3$).
+\end{proof}
+
+\begin{lemma}[normal form]\label{lem:normal}
+Let $Y\in\Hc$ be irreducible over $\R$, with $Z$ smooth. Then, up to rotation and scaling, $Y=F_a\circ A$ with
+\[
+ F_a=x_3^3-\tfrac32x_3(x_1^2+x_2^2)+a\,(x_1^3-3x_1x_2^2),\qquad a\ge0,\ a\neq\tfrac1{\sqrt2},
+\]
+and $S=AA^{\top}$ symmetric positive definite with $T_{ijk}S_{jk}=0$, where $T$ is the symmetric tensor of $F_a$.
+\end{lemma}
+\begin{proof}
+Let $C\subset\mathbb{CP}^2$ be the complex cubic $\{Y=0\}$ and $T$ the symmetric tensor of $Y$.
+
+\emph{$C$ is a smooth curve defined over $\R$.} If $Y$ factored over $\mathbb C$, complex conjugation would permute the factors;
+since the degree is odd it would fix a linear factor up to a scalar, which would then be real. So $C$ is irreducible. An irreducible
+cubic has at most one singular point; a non-real one would come with its conjugate, so it would be real, i.e.\ a point of $Z$
+where $\nabla Y=0$, which is excluded.
+
+\emph{An automorphism of order $3$.} The nine flexes of $C$ are its intersections with the Hessian curve; non-real ones come in
+conjugate pairs, so there is a real flex $O$. With origin $O$ the group law on $C$ is defined over $\R$, and three points of $C$
+are collinear iff their sum is $0$. The real points form a compact one-dimensional real Lie group, whose identity component is a
+circle; let $P\neq O$ be a real point of order $3$ in it. Translation $\tau_P$ maps collinear triples to triples with sum $3P=0$,
+i.e.\ to collinear triples, so it preserves the linear system cut out by lines. As $C$ is embedded by this complete system $|3O|$,
+$\tau_P$ is induced by a projective transformation $G$, real because $P$ is real. Since $\tau_P^3=\mathrm{id}$, $G^3$ fixes every
+point of $C$, so $G^3$ is a scalar and we normalize $G^3=I$. As $G$ preserves $C$, $Y\circ G=\mu Y$ with $\mu$ real and
+$\mu^3=1$; hence $Y\circ G=Y$.
+
+\emph{Averaging the metric.} For $A\in GL_3(\R)$, $\Delta(Y\circ A)(x)=6\,T_{ijk}(Ax)_i(AA^\top)_{jk}$, so $Y\circ A$ is harmonic iff
+$T_{ijk}(AA^\top)_{jk}=0$ for all $i$. This holds for $A=G^k$ ($k=0,1,2$), since $Y\circ G^k=Y$. Hence
+$M=\sum_{k=0}^2G^kG^{k\top}$ is positive definite, satisfies $T_{ijk}M_{jk}=0$ and $GMG^\top=M$. Put $R=M^{-1/2}GM^{1/2}$: then
+$RR^\top=M^{-1/2}GMG^\top M^{-1/2}=I$, $R^3=I$ and $R\neq I$, so $R$ is a rotation by $2\pi/3$, and $\tilde Y=Y\circ M^{1/2}$ is
+harmonic and $R$-invariant.
+
+\emph{Invariant harmonics.} Rotate the axis of $R$ to $e_3$. In the decomposition of $\Hc$ by the frequency $m\in\{0,\pm1,\pm2,\pm3\}$
+about $e_3$, invariance under rotation by $2\pi/3$ leaves $m=0$ and $m=\pm3$: $\tilde Y=c_0\big(x_3^3-\tfrac32x_3(x_1^2+x_2^2)\big)
++\Re\big(c_3(x_1+ix_2)^3\big)$. If $c_0=0$ the curve is three concurrent lines, which is singular; so $c_0\neq0$, and after a
+rotation about $e_3$ and scaling, $\tilde Y=F_a\circ Q$ with $a=|c_3/c_0|$ and $Q$ orthogonal. Then $Y=F_a\circ A$ with
+$A=QM^{-1/2}$, and $S=AA^\top$ satisfies $T^{(a)}_{ijk}S_{jk}=0$ because $Y$ is harmonic. Finally $F_{1/\sqrt2}$ is, after a
+rotation about $e_3$, equal to $3\sqrt3\,x_1x_2x_3$ in the frame of Section~3, whose zero set is singular; so $a\neq\tfrac1{\sqrt2}$.
+\end{proof}
+
+\begin{lemma}[cost of the metric]\label{lem:Kid}
+With $K(S)=T_{ijk}T_{lmn}S_{il}S_{jm}S_{kn}$ one has $\E (F\circ A)^2=\tfrac2{35}K(S)$ for harmonic $F\circ A$. For $F=F_a$ every
+admissible $S$ is, up to a positive factor, $S_{33}=1$, $S_{11}=1+u$, $S_{22}=1-u$, $S_{12}=v$, $S_{13}=2au$, $S_{23}=-2av$, and
+\[
+ K(S)-K(I)\det S=4(2a^2-1)^2(u^2+v^2)\ \ge0,\qquad K(I)=\tfrac52+4a^2 .
+\]
+\end{lemma}
+\begin{proof}
+For a harmonic cubic $Y(x)=T(x,x,x)$ Gaussian integration gives $\E_\gamma Y^2=6|T|^2$ (only the pairings between the two copies
+survive, $T$ being traceless) and $\E_\gamma|x|^6=105$, so $\E Y^2=\tfrac2{35}|T|^2$; the tensor of $F\circ A$ is $T(A\cdot,A\cdot,A\cdot)$,
+whose squared norm is $K(AA^\top)$. For $F=F_a$ the conditions $T_{ijk}S_{jk}=0$ ($i=1,2,3$) are three independent linear equations
+on the six entries of $S$; the displayed matrices solve them and, with scaling, exhaust the solutions. Expanding,
+\[
+ \det S=1-(1+4a^2)(u^2+v^2)+4a^2\,u(u^2-3v^2),\qquad
+ K(S)=K(I)+\big(\tfrac32-30a^2\big)(u^2+v^2)+(10a^2+16a^4)\,u(u^2-3v^2).
+\]
+Since $K(I)\cdot4a^2=10a^2+16a^4$, the cubic terms cancel in $K(S)-K(I)\det S$, and the quadratic coefficient is
+$\tfrac32-30a^2+(\tfrac52+4a^2)(1+4a^2)=4(2a^2-1)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+If $Z$ is singular, $p_Y(0)=\infty$. If the real curve is smooth and reducible, it is a line and a disjoint conic; rotate the line
+to $\{x_3=0\}$: then $Y=t^3-b(\phi)ts^2$ with $b>0$, $\E_\phi b=\tfrac32$, $D=2/b$, so $p_Y(0)=\E_\phi(1/b)\ge 1/\E_\phi b=\tfrac23$
+while $\E Y^2\ge\tfrac17$; equality iff $b$ is constant. Otherwise write $Y=F_a\circ A$ (Lemma~\ref{lem:normal}). By
+Lemmas~\ref{lem:proj} and~\ref{lem:Kid},
+\[
+ p_Y(0)\|Y\|_2=\frac{p_{F_a}(0)}{\sqrt{\det S}}\sqrt{\tfrac2{35}K(S)}=p_{F_a}(0)\|F_a\|_2\sqrt{\frac{K(S)}{K(I)\det S}}\ \ge\ p_{F_a}(0)\|F_a\|_2 .
+\]
+So it suffices to treat $F_a$, which is the chart of Lemma~\ref{lem:chart} with $B=0$, $H=a$, $\E F_a^2=\tfrac17+\tfrac8{35}a^2$.
+For $a<\tfrac1{\sqrt2}$ every meridian has three simple roots $v_1<c<v_3$; partial fractions ($\sum 1/L'(v_i)=0$) give
+$D=2/(b-3c^2)\ge 2/b=\tfrac43$, so $p_{F_a}(0)\ge\tfrac23$ and $p_{F_a}(0)\|F_a\|_2\ge\frac{2}{3\sqrt7}$, with equality iff $a=0$.
+For $a>\tfrac1{\sqrt2}$ average over $\phi$ first: $h=a\cos3\phi$ has the arcsine law on $[-a,a]$, the set $\{|v^3-\tfrac32v|\le a\}$
+is an interval $[-r,r]$ with $r^3-\tfrac32r=a$, and the substitution $v=r\sin\theta$ gives
+\[
+ p_{F_a}(0)=\tfrac12\,\E_\theta\,G^{-1/2},\qquad G=(R-\tfrac32)^2+(R-3)R\sin^2\theta+R^2\sin^4\theta,\quad R=r^2>2,
+\]
+$\theta$ uniform on $[0,\tfrac\pi2]$. By Jensen $\E G^{-1/2}\ge(\E G)^{-1/2}$, and with $w=R-2\ge0$,
+$105\big(\E F_a^2-\tfrac{16}{63}\E G\big)=24w^3+22w^2-26w+7\ge22w^2-8w+1>0$ (using $24w^3-18w+6=6(w+1)(2w-1)^2\ge0$), which gives
+$p_{F_a}(0)\|F_a\|_2>\frac{2}{3\sqrt7}$. For $a=\tfrac1{\sqrt2}$ the curve is singular.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:C}}
+
+Put $C=\tfrac{273}{80}$; for the zonal $Y_0=t^3-\tfrac32ts^2$ one has $\E|Y_0|=\tfrac{13}{40}$, $p_{Y_0}(0)=\tfrac23$, $\E Y_0^2=\tfrac17$,
+so equality holds. Singular $Z$ gives $p_Y(0)=\infty$. A smooth real cubic curve either has an oval (two components) or not.
+
+\emph{No oval.} Then the curve is irreducible and $a>\tfrac1{\sqrt2}$ in Lemma~\ref{lem:normal} (for $a<\tfrac1{\sqrt2}$ the curve of
+$F_a$ has an oval around $e_3$). For $X=Y/\|Y\|_2$ we have $\E|Y|/(p_Y(0)\E Y^2)=\E|X|/p_X(0)$ and $\E|X|\le1$, so it suffices
+that $p_X(0)>1/C=\tfrac{80}{273}$. We show $p_X(0)^2>\tfrac9{104}$, which is enough since $\tfrac9{104}>(\tfrac{80}{273})^2$. As in Section~4 it suffices to bound
+$p_{F_a}(0)\|F_a\|_2=\tfrac{\sqrt N}2\E G^{-1/2}$, $N=\E F_a^2$. On the two halves $[0,\tfrac\pi4]$, $[\tfrac\pi4,\tfrac\pi2]$ the
+averages of $G$ are $g\mp d$ with $g=\tfrac{15}8R^2-\tfrac92R+\tfrac94$, $d=(2R^2-3R)/\pi$. H\"older with weights $w=8$ and $w=1$
+on the two halves, $(\E w^{1/3})^3\le\E(wG)\,(\E G^{-1/2})^2$, gives $p_{F_a}(0)^2\|F_a\|_2^2\ge\frac{27N}{16(9g-7d)}$. With
+$d\ge d_-=\tfrac7{22}(2R^2-3R)$ ($\pi<\tfrac{22}7$), $u=R-2\ge0$ and $a^2=R(R-\tfrac32)^2$,
+\[
+ \tfrac{39}2N-9g+7d_-=\tfrac{215}{2772}+\tfrac{83}{770}u+\tfrac{2929}{3080}u^2+\tfrac{156}{35}\big(u-\tfrac23\big)^2\big(u+\tfrac43\big)>0,
+\]
+so $9g-7d<\tfrac{39}2N$ and $p_X(0)^2>\tfrac{27\cdot2}{16\cdot39}=\tfrac9{104}$.
+
+\emph{With an oval.} Take a lift of the oval to $S^2$; it bounds a disc on which $Y\neq0$. Let $e_3$ be a maximum of $|Y|$ on the
+closed disc; it is interior, hence a critical point with $Y(e_3)\ne0$; scale $Y(e_3)=1$. Every projective line through $e_3$
+meets the oval at least twice and the non-contractible component at least once, so by B\'ezout each $L_\phi$ has three simple
+real roots. Thus $b(\phi)>0$, $27h(\phi)^2<4b(\phi)^3$, and with $c$ the middle root,
+$D=2/(b-3c^2)\ge 2/b$. Write $N_B=\tfrac17+\tfrac4{105}B^2$, so $\E Y^2=N_B+\tfrac{16}{35}\E_\phi h^2$.
+
+\emph{(i) $h\equiv0$.} $I(b,0)=\frac{b^2+1}{2(b+1)}$, $\E_\phi I(b,0)=\tfrac14+(\tfrac{25}4-B^2)^{-1/2}$ and $\E_\phi D(b,0)=2(\tfrac94-B^2)^{-1/2}$.
+The ratio $\E_\phi I_0/\E_\phi D_0$ decreases in $B^2$ (its logarithmic derivative in $B^2$ is at most $\tfrac1{12}-\tfrac29<0$) and $N_B$
+increases, so $\E_\phi I_0\le C\,N_B\,\E_\phi D_0$ with equality iff $B=0$.
+
+\emph{(ii) $|B|\ge1$.} Then $p_X(0)=\sqrt{\E Y^2}\,\tfrac12\E_\phi D\ge\sqrt{N_B}\,\E_\phi(1/b)=\sqrt{N_B}/\sqrt{\tfrac94-B^2}\ge\tfrac2{\sqrt{35}}>\tfrac{80}{273}$,
+and we conclude as in the no-oval case.
+
+\emph{(iii) $|B|<1$.} For $|h|<h_c(b)=2(b/3)^{3/2}$, $I_{hh}=2\sum(1+v_i^2)^{-3}/|L'(v_i)|\le2D$, and from $h=c(b-c^2)$,
+$x=c^2/b$, the identity $(1-3x)^2-1+\tfrac{27}4x(1-x)^2=\tfrac34x(1-3x)^2$ gives $D\le\frac{2/b}{\sqrt{1-h^2/h_c^2}}$. Since $I$ is even in
+$h$, integrating twice, $I(b,h)-I(b,0)\le\frac4b\int_0^{h}\frac{(h-s)\,ds}{\sqrt{1-s^2/h_c^2}}\le(2\pi-4)\frac{h^2}{b}$.
+Now $h^2=\tfrac{H^2}2(1+\cos(6\phi-2\psi))$ and $\frac1b=\frac{1}{\sqrt{9/4-B^2}}\big(1+2\sum_{k\ge1}q^k\cos2k\phi\big)$ with
+$q=-B/(\tfrac32+\sqrt{9/4-B^2})$, $|q|<\tfrac12$; hence $\E_\phi\frac{h^2}b=\E_\phi h^2\,\E_\phi\frac1b\,(1+q^3\cos2\psi)\le\tfrac98\,\E_\phi h^2\,\E_\phi\frac1b$.
+Therefore, using (i) and $D\ge D_0$,
+\[
+ \E_\phi I\le C N_B\,\E_\phi D_0+(2\pi-4)\tfrac9{16}\,\E_\phi h^2\,\E_\phi D_0
+ \le C\Big(N_B+\tfrac{16}{35}\E_\phi h^2\Big)\E_\phi D ,
+\]
+because $(2\pi-4)\tfrac9{16}<1.29<1.56<\tfrac{16}{35}C$; the inequality is strict if $H\ne0$. \qed
+
+\begin{remark}\label{rem:sing}
+(Singular points.) Let $x_0\in Z$ with $\nabla_{S^2}Y(x_0)=0$. Since $Y$ solves $\Delta_{S^2}Y+12Y=0$ and is not identically zero,
+its Taylor expansion in normal coordinates at $x_0$ starts with a nonzero homogeneous polynomial $P_k$ of degree $k\ge2$, which is
+harmonic [B]; in polar coordinates $P_k=c\,r^k\cos k(\theta-\theta_0)$, $c\neq0$. On the disc $r\le\rho=\delta\varepsilon^{1/(k+1)}$
+one has $|Y-P_k|\le\varepsilon/2$ for a small fixed $\delta$, so $\{|Y|\le\varepsilon\}$ contains $\{|P_k|\le\varepsilon/2,\ r\le\rho\}$.
+On the circle of radius $r$ this set has angular measure at least $\min(2\pi,\,2\varepsilon/(|c|r^k))$, so its area is at least
+$c'\varepsilon\log(1/\varepsilon)$ if $k=2$ and at least $c'\varepsilon^{2/k}$ if $k\ge3$. Hence $\sigma(|Y|\le\varepsilon)/2\varepsilon\to\infty$,
+which is the convention $p_Y(0)=+\infty$ used above.
+\end{remark}
+
+\begin{remark}
+Numerically the zonal harmonic also appears to maximize $\E|Y|/\|Y\|_2$ on $\Hc$, with value $\tfrac{13\sqrt7}{40}$. We do not
+prove this here.
+\end{remark}
+
+\paragraph{Status of this note.} The proofs were found with AI systems under human direction, and every step was cross-read by
+several independent AI systems; the elementary computations were also checked numerically. The note has not been refereed.
+Reports of errors are welcome at the address above.
+
+\begin{thebibliography}{AKU}
+\bibitem[AKU]{AKU} A.~Agrachev, K.~Kozhasov, A.~Uschmajew, \emph{Chebyshev polynomials and best rank-one approximation ratio},
+SIAM J. Matrix Anal. Appl. 41 (2020), 308--331.
+\bibitem[B]{B} L.~Bers, \emph{Local behavior of solutions of general linear elliptic equations},
+Comm. Pure Appl. Math. 8 (1955), 473--496.
+\bibitem[SZ]{SZ} C.~D.~Sogge, S.~Zelditch, \emph{Lower bounds on the Hausdorff measure of nodal sets},
+Math. Res. Lett. 18 (2011); arXiv:1009.3573.
+\bibitem[T]{T} V.~G.~Tkachev, \emph{Hsiang cubics as spherical Chebyshev polynomials: equioscillation and idempotent quadrature},
+arXiv:2610.13532 (2026).
+\end{thebibliography}
+
+\end{document}
